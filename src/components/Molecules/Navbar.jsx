@@ -1,12 +1,15 @@
 import { useState } from "react";
-
+import useAuth from "../../Hooks/Context/useAuth.js";
 const NAV_LINKS = ["Movies", "Stream", "TV Shows", "New & Hot", "Top Rated", "My List"];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery]       = useState("");
-  const [active, setActive]     = useState("");
-
+  const [active, setActive] = useState("");
+  const { logout } = useAuth();
+  const handleLogout = () => {
+    logout();
+  }
   return (
   <>
 
@@ -51,7 +54,7 @@ export default function Navbar() {
 
         {/* Hamburger */}
         <button
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick = {()=> setMenuOpen(!menuOpen)}
           className="flex flex-col gap-[5px] p-2
                       rounded-md cursor-pointer
                       hover:bg-white/[0.06]
@@ -62,6 +65,18 @@ export default function Navbar() {
           <span className="block w-[22px] h-[2px] bg-zinc-100 rounded-sm" />
           <span className="block w-[22px] h-[2px] bg-zinc-100 rounded-sm" />
         </button>
+        {menuOpen && 
+        
+          <div className="absolute top-16 right-0 w-42 bg-[#f5f5fa] border border-white/[0.07] rounded-md shadow-lg z-50">
+            <li onClick={handleLogout} className="text-red-600 flex items-center gap-2 px-4 py-2 hover:text-black hover:font-bold cursor-pointer">LOGOUT <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
+  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+</svg>
+
+            </li>
+            <li className="text-black-600 flex items-center gap-2 px-4 py-2 hover:text-blue-700 hover:font-bold cursor-pointer">ADMIN PANEL</li>
+          </div>
+          
+        }
 
       </div>
 

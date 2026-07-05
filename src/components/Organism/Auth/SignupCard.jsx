@@ -20,36 +20,49 @@ export function SignupCard({ signupForm, setSignupForm, signupFormSubmit, isPend
                 {error || ValidationError ? <p className="text-red-500">{error || ValidationError}</p> : null}
             </CardHeader>
             <CardContent>
-                <form inSubmit={signupFormSubmit}>
-                    <div className="flex flex-col gap-6">
-                        <div>
-                            <Label htmlFor="name">Name</Label>
-                            <Input id="name" type="text" placeholder="John Doe" required onChange={(e) => setSignupForm(...signupForm, name = e.target.value)} />
-                        </div>
-                        <div className="grid gap-2">
-                            <Label htmlFor="email">Email</Label>
-                            <Input
-                                id="email"
-                                type="email"
-                                placeholder="m@example.com"
-                                required
-                                onChange={(e) => setSignupForm(...signupForm, email = e.target.value)}
-                                value={signupForm.email}
-                            />
-                        </div>
-                        <div className="grid gap-2">
-                            <div className="flex items-center">
-                                <Label htmlFor="password">Password</Label>
-                            </div>
-                            <Input id="password" type="password" required onChange={(e) => setSignupForm(...signupForm, password = e.target.value)} value={signupForm.password} />
-                        </div>
-                    </div>
+                <form onSubmit={signupFormSubmit}  className="space-y-3">
+                    <Input
+                        placeholder='Email'
+                        required
+                        onChange={(event) => setSignupForm({ ...signupForm, email:event.target.value })}
+                        value={signupForm?.email ?? ""}
+                        type='email'
+                        disabled={isPending}
+                    />
+                    <Input
+                        placeholder='password'
+                        required
+                        onChange={(event) => setSignupForm({ ...signupForm, password: event.target.value })}
+                        value={signupForm?.password ?? ""}
+                        type='password'
+                        disabled={isPending}
+                    />
+                    <Input
+                        placeholder='Confirm Password'
+                        required
+                        onChange={(event) => { setSignupForm({ ...signupForm, confirmPassword: event.target.value }); }}
+                        value={signupForm?.confirmPassword ?? ""}
+                        type='password'
+                        disabled={isPending}
+                    />
+                    <Input
+                        placeholder='Name'
+                        required
+                        onChange={(event) => setSignupForm({ ...signupForm, name: event.target.value })}
+                        value={signupForm?.name ?? ""}
+                        type='text'
+                        disabled={isPending}
+                    />
+                    <Button disabled={isPending}
+                        size="lg"
+                        type="submit"
+                        className="w-full"
+                    >
+                        Continue
+                    </Button>
                 </form>
             </CardContent>
-            <CardFooter className="flex-col gap-2">
-                <Button disabled={isPending} type="submit" className="w-full cursor-pointer">
-                    Login
-                </Button>
+            <CardFooter className="flex-col gap-2"> 
                 <p className="text-5 text-muted-foreground mt-4">
                     Already have an account?{' '} <span onClick={() => navigate('/auth/signin')} className="underline cursor-pointer text-sky-600">Signin</span></p>
             </CardFooter>

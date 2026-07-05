@@ -1,21 +1,22 @@
-import React, { useEffect, useState } from "react";
-import { getAllMovies } from "../../Api/MoviesApi.js";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import useAllMovies from "@/Hooks/Context/useAllMovies";
 
 export default function Trendingbar() {
+  const { allMovies } = useAllMovies();
   const [trendingMovie, setTrendingMovie] = useState(null);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
+
   useEffect(() => {
-    const loadTrendingMovie = async () => {
+    const loadTrendingMovie = () => {
       try {
-        const response = await getAllMovies();
-        const movies = Array.isArray(response?.data)
-          ? response.data
-          : Array.isArray(response?.data?.data)
-          ? response.data.data
-          : Array.isArray(response?.data)
-          ? response.data
+        const movies = Array.isArray(allMovies)
+          ? allMovies
+          : Array.isArray(allMovies?.data)
+          ? allMovies.data
+          : Array.isArray(allMovies?.data?.data)
+          ? allMovies.data.data
           : [];
 
         if (movies.length === 0) {
@@ -29,19 +30,20 @@ export default function Trendingbar() {
 
         setTrendingMovie(sortedMovies[0]);
       } catch (fetchError) {
-        setError(fetchError?.message || 'Unable to load trending movie');
+        setError(fetchError?.message || "Unable to load trending movie");
       }
     };
 
     loadTrendingMovie();
-  }, []);
+  }, [allMovies]);
+
   return (
-    <div className="w-full rounded-xl overflow-hidden bg-slate-100 shadow-sm">
+    <div className="w-full rounded-xl overflow-hidden bg-slate-100 shadow-sm flex justify-center items-center py-3">
       {trendingMovie ? (
         <img
           onClick={() => trendingMovie?._id && navigate(`/movie/${trendingMovie._id}`)}
           src={trendingMovie.poster}
-          alt={trendingMovie.name || 'Trending movie'}
+          alt={trendingMovie.name || "Trending movie"}
           className="w-screen h-56 object-contain transition duration-300 ease-in-out transform hover:scale-105 cursor-pointer"
         />
       ) : error ? (

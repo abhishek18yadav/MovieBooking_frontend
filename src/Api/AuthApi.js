@@ -1,10 +1,10 @@
 import  axiosConfig from '../Config/apiConfig.js'
-export const signupRequest = async ({ email, password, username }) => {
+export const signupRequest = async ({ email, password, name, username }) => {
   try {
     const response = await axiosConfig.post("/user/signup", {
       email,
       password,
-      username,
+      name: name ?? username,
     });
     return response;
   } catch (error) {
