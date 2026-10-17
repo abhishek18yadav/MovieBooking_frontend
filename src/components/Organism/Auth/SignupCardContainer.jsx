@@ -30,7 +30,7 @@ export const SignupCardContainer = () => {
     }
     useEffect(() => {
         if (isSuccess) {
-            navigate("/home");
+            navigate("/auth/signin");
         }
     }, [isSuccess, navigate]);
     return (
